@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mayos-survey",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-04-01",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mayos-partner-survey",
+      "database_id": "9bcfd8de-1fee-4ee9-ae81-709d5330a845"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "survey-api.mayos.app",
+      "custom_domain": true
+    }
+  ]
+}
