@@ -1,12 +1,11 @@
-# Giữ dự án Supabase của app khảo sát đối tác luôn chạy.
-# Gói Free tự tạm dừng dự án sau khoảng 1 tuần không có truy vấn; workflow này
-# gửi một truy vấn đọc nhỏ mỗi 3 ngày. Khoá dùng ở đây là khoá công khai
-# (publishable) đã có sẵn trong survey/app.js; bảng vẫn chặn khách đọc dữ liệu.
-name: Survey keep-alive
+# Kiểm tra định kỳ dịch vụ khảo sát đối tác trên Cloudflare Worker + D1.
+# Từ 14/12/2026 backend khảo sát đã chuyển khỏi Supabase sang survey-api.mayos.app
+# (không còn tự tạm dừng sau 7 ngày, workflow này chỉ kiểm sức khoẻ mỗi tuần).
+name: Survey health check
 
 on:
   schedule:
-    - cron: '17 2 */3 * *' # 09:17 giờ VN, mỗi 3 ngày
+    - cron: '17 2 * * 1' # 09:17 giờ VN, mỗi thứ Hai
   workflow_dispatch:
 
 permissions: {}
@@ -16,18 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Truy vấn nhẹ vào cơ sở dữ liệu khảo sát
+      - name: Kiểm tra sức khoẻ survey-api.mayos.app
         run: |
-          # Khách chưa đăng nhập không có quyền đọc bảng (đúng thiết kế), nên Postgres
-          # trả 401 + mã 42501. Mã đó chứng tỏ cơ sở dữ liệu đã nhận và xử lý truy vấn.
-          url='https://rthztiisojyonulnvgwo.supabase.co/rest/v1/survey_responses?select=user_id&limit=1'
-          key='sb_publishable_Ld4ewNi9GZIIlq3CBMSrag_jphrnrD0'
+          url='https://survey-api.mayos.app/health'
           for i in 1 2 3; do
-            code=$(curl -sS -o body.txt -w '%{http_code}' --max-time 30 "$url" -H "apikey: $key" || true)
+            code=$(curl -sS -o body.txt -w '%{http_code}' --max-time 30 "$url" || true)
             echo "Lần $i: HTTP $code $(head -c 200 body.txt 2>/dev/null)"
-            if [ "$code" = "200" ]; then exit 0; fi
-            if [ "$code" = "401" ] && grep -q '"42501"' body.txt; then exit 0; fi
-            sleep 20
+            if [ "$code" = "200" ] && grep -q '"ok":true' body.txt; then exit 0; fi
+            sleep 10
           done
-          echo "::error::Dự án khảo sát không phản hồi (có thể đã bị tạm dừng). Bật lại trong Supabase dashboard."
+          echo "::error::survey-api.mayos.app không phản hồi."
           exit 1

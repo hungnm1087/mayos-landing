@@ -1,4 +1,5 @@
 node_modules
+services/survey-worker/dist/
 mayos/assets/*.jpg
 docs/evidence/
 .DS_Store

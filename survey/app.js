@@ -1,14 +1,13 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+import { createSurveyClient } from './api-client.js?v=20261214';
 import { SECTIONS, ALL_QUESTIONS, CORE_QUESTIONS } from './questions.js?v=20261129';
 import { analyze, fmt, LEVEL, tieredIncentive } from './analysis.js?v=20261129';
 
-const SUPABASE_URL = 'https://rthztiisojyonulnvgwo.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_Ld4ewNi9GZIIlq3CBMSrag_jphrnrD0';
+const API_URL = 'https://survey-api.mayos.app';
 const DOMAIN = 'partner.mayos.app';
 import { demoClient, resetDemo } from './demo.js?v=20261129';
 const DEMO = new URLSearchParams(location.search).has('demo');
 const DEMO_ROLE = new URLSearchParams(location.search).get('demo') === 'admin' ? 'admin' : 'partner';
-const sb = DEMO ? demoClient(DEMO_ROLE) : createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = DEMO ? demoClient(DEMO_ROLE) : createSurveyClient(API_URL);
 const app = document.getElementById('app');
 const who = document.getElementById('who');
 const MONTHS = ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'];
@@ -295,11 +294,7 @@ async function renderPartner() {
 
 // ---------- Admin ----------
 async function callAdmin(body) {
-  const { data: { session } } = await sb.auth.getSession();
-  const r = await fetch(`${SUPABASE_URL}/functions/v1/admin-users`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${session.access_token}` }, body: JSON.stringify(body) });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'Lỗi');
-  return j;
+  return sb.adminCall(body);
 }
 
 async function renderAdmin() {
