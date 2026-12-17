@@ -2,6 +2,6 @@
   "name": "mayos-landing",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test scripts/landing.test.mjs" },
+  "scripts": { "test": "node --test scripts/landing.test.mjs scripts/benefits.test.mjs" },
   "devDependencies": { "jsdom": "20.0.3" }
 }
