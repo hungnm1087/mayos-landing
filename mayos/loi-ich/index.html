@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MayOS mang lại gì cho khách sạn của bạn — MayOS by La May</title>
+<meta name="description" content="MayOS hỗ trợ những phòng ban nào, tăng doanh thu ở đâu, tiết kiệm chi phí chỗ nào. Kèm máy tính ước tính lợi ích cho chính khách sạn của bạn.">
+<link rel="canonical" href="https://by.lamayhotel.com/mayos/loi-ich/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://by.lamayhotel.com/mayos/loi-ich/">
+<meta property="og:title" content="MayOS mang lại gì cho khách sạn của bạn">
+<meta property="og:description" content="Phòng ban, doanh thu, chi phí, kiểm soát — và máy tính ước tính lợi ích cho khách sạn của bạn.">
+<link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">
+<link rel="alternate icon" href="../../brand/favicon.ico">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0d12; --ink-2:#10151c; --ink-3:#171e28;
+  --line:rgba(243,234,217,.12); --line-2:rgba(243,234,217,.22);
+  --cream:#f3ead9; --mist:#a9b4c2; --dim:#6f7b8a;
+  --amber:#f0a45b; --amber-2:#ffd2a1; --live:#7fd6a4;
+  --display:"Be Vietnam Pro",system-ui,sans-serif;
+  --sans:"Be Vietnam Pro",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--amber);color:var(--ink)}
+[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:2}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,13,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{display:block;height:28px;width:auto}
+.brand span{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.nav nav{display:flex;gap:26px;font-size:14px;color:var(--mist)}
+.nav nav a:hover{color:var(--cream)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-family:var(--sans);font-weight:500;font-size:15px;cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--cream);transition:background .3s,color .3s,border-color .3s;will-change:transform}
+.btn:hover{border-color:var(--cream)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.btn.primary:hover{background:var(--amber-2);border-color:var(--amber-2)}
+.btn.small{min-height:40px;padding:0 18px;font-size:14px}
+.btn svg{width:16px;height:16px}
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line-2);border-radius:999px;padding:3px}
+.lang button{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--mist);background:transparent;border:0;border-radius:999px;min-width:38px;min-height:34px;cursor:pointer;transition:.2s}
+.lang button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+@media(max-width:1020px){.nav nav{display:none}}
+@media(max-width:480px){.brand span{display:none}.nav-r{gap:8px}.btn.small{padding:0 14px;font-size:13px}}
+
+/* shared */
+section{padding:clamp(80px,12vw,160px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--amber)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1.08}
+h2{font-size:clamp(34px,5.2vw,68px);max-width:20ch;text-wrap:balance}
+h3,h4{text-wrap:balance}
+h1 em,h2 em{font-style:normal;color:var(--amber)}
+p{text-wrap:pretty}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mist);max-width:58ch;margin-top:24px}
+.fine{font-size:12.5px;color:var(--dim);line-height:1.6}
+.panel{background:linear-gradient(180deg,rgba(23,30,40,.94),rgba(16,21,28,.94));border:1px solid var(--line);border-radius:22px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:140px;padding-bottom:48px}
+.hero h1{font-size:clamp(34px,7.6vw,116px);line-height:.98;display:flex;flex-direction:column}
+.line{display:block;overflow:hidden;white-space:nowrap;padding:.12em 0 .16em;margin:-.14em 0}
+.line>span{display:block}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(44px,7vw,88px);border-top:1px solid var(--line)}
+.proof div{padding:22px 20px 0 0}
+.proof div+div{padding-left:20px;border-left:1px solid var(--line)}
+.proof b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(26px,3.2vw,44px);letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+.proof div>span{display:block;margin-top:8px;font-size:13px;color:var(--mist)}
+.hero .fine{margin-top:18px;max-width:80ch}
+.hero .fine a{color:var(--amber-2);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:480px){.hero h1{font-size:9.4vw}}
+@media(max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof div{padding:18px 12px 18px 0}.proof div:nth-child(3){border-left:0;padding-left:0}.proof div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* departments */
+.depts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:64px}
+.dept{padding:26px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column;transform-style:preserve-3d;transition:border-color .3s}
+.dept:hover{border-color:var(--line-2)}
+.dept::after{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(240,164,91,.13),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.dept:hover::after{opacity:1}
+.dept .num{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.dept h3{font-size:24px;margin:28px 0 12px}
+.dept .before{font-size:13.5px;color:var(--dim);padding-bottom:14px;border-bottom:1px dashed var(--line-2)}
+.dept .before b{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+.dept ul{list-style:none;display:grid;gap:8px;font-size:14px;padding-top:14px;margin-bottom:18px}
+.dept li{display:flex;gap:9px}
+.dept li::before{content:"→";color:var(--amber);flex:none}
+.dept .metric{margin-top:auto;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--amber-2);border:1px solid rgba(240,164,91,.3);border-radius:12px;padding:8px 11px}
+@media(max-width:1100px){.depts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.depts{grid-template-columns:1fr}}
+
+/* levers */
+.levers{margin-top:56px;border-top:1px solid var(--line)}
+.lever{display:grid;grid-template-columns:56px minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start;padding:34px 0;border-bottom:1px solid var(--line)}
+.lever .idx{font-family:var(--mono);font-size:12px;color:var(--amber);padding-top:8px}
+.lever h3{font-size:clamp(24px,2.6vw,34px)}
+.lever p{color:var(--mist);margin-top:10px;font-size:15.5px}
+.lever details{margin-top:14px}
+.lever summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:36px;color:var(--amber-2);font-size:13.5px;font-weight:500}
+.lever summary::-webkit-details-marker{display:none}
+.lever summary::before{content:"i";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid currentColor;font:500 11px var(--mono)}
+.lever details p{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--mist);background:rgba(10,13,18,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lever .val{text-align:right}
+.lever .val b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.03em;line-height:1;color:var(--cream);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lever .val span{display:block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.lever.soft .val b{color:var(--mist)}
+@media(max-width:860px){.lever{grid-template-columns:1fr;gap:12px;padding:28px 0}.lever .idx{padding:0}.lever .val{text-align:left;order:3}}
+
+.sum{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 0 0}
+.sum b{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em}
+.sum b em{font-style:normal;color:var(--amber)}
+
+/* control */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:56px}
+.qa div{background:rgba(12,16,22,.95);padding:26px 26px 28px;transition:background .3s}
+.qa div:hover{background:rgba(23,30,40,.98)}
+.qa h4{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.015em;line-height:1.35}
+.qa h4::before{content:"“";color:var(--amber);margin-right:2px}
+.qa h4::after{content:"”";color:var(--amber);margin-left:2px}
+.qa p{font-size:14.5px;color:var(--mist);margin-top:10px}
+@media(max-width:760px){.qa{grid-template-columns:1fr}}
+
+/* ROI */
+.roi-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;min-height:clamp(280px,34vw,440px);align-items:center}
+.roi-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;margin-top:32px;align-items:start}
+.inputs{padding:clamp(22px,3vw,34px);display:grid;gap:22px}
+.inputs h3,.result h3{font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);line-height:1.4}
+.rng{display:grid;gap:8px}
+.rng .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rng label{font-size:14.5px;color:var(--cream);font-weight:400}
+.rng output{font-family:var(--mono);font-size:14px;color:var(--amber-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rng small{font-size:12px;color:var(--dim)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--amber) var(--f,50%),var(--line-2) var(--f,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--line-2)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--amber)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cream);border:4px solid var(--amber);margin-top:-9px;box-shadow:0 0 0 6px rgba(240,164,91,.12)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cream);border:4px solid var(--amber)}
+.reset{justify-self:start;background:none;border:0;color:var(--mist);font:400 13px var(--sans);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;min-height:36px}
+.reset:hover{color:var(--cream)}
+.result{padding:clamp(22px,3vw,34px);position:sticky;top:96px}
+.total{margin-top:14px;font-family:var(--display);font-weight:600;font-size:clamp(34px,4.6vw,60px);letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.total-sub{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:14px;color:var(--mist)}
+.total-sub i{font-style:normal}
+.total-sub b{color:var(--cream);font-weight:500;font-variant-numeric:tabular-nums}
+.bars{list-style:none;display:grid;gap:13px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13.5px}
+.bars li>span:first-child{color:var(--mist)}
+.bars li>span:nth-child(2){font-family:var(--mono);font-size:12.5px;color:var(--cream);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars i{grid-column:1/-1;display:block;position:relative;height:6px;border-radius:6px;background:rgba(243,234,217,.06);overflow:hidden}
+.bars i::before,.bars i::after{content:"";position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bars i::after{width:var(--hi,0%);background:rgba(240,164,91,.32)}
+.bars i::before{width:var(--lo,0%);background:var(--amber);z-index:1}
+.legend{display:flex;gap:16px;margin-top:16px;font-size:12px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:14px;height:6px;border-radius:4px;background:var(--amber)}
+.legend span+span::before{background:rgba(240,164,91,.32)}
+.result .btn{margin-top:24px;width:100%;justify-content:center}
+.result .fine{margin-top:14px}
+@media(max-width:940px){.roi-head{grid-template-columns:1fr;min-height:0}.roi-head .spacer{min-height:220px}.roi-grid{grid-template-columns:1fr}.result{position:static}}
+
+/* proof / steps / faq */
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.story article{padding:28px}
+.story .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.story h3{font-size:22px;margin:18px 0 10px}
+.story p{font-size:14.5px;color:var(--mist)}
+@media(max-width:900px){.story{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;counter-reset:s}
+.step{counter-increment:s;border-top:1px solid var(--line-2);padding-top:20px}
+.step::before{content:"0" counter(s);font-family:var(--mono);font-size:12px;color:var(--amber)}
+.step h4{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.02em;margin:14px 0 8px}
+.step p{font-size:15px;color:var(--mist)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.faq{margin-top:48px;border-top:1px solid var(--line);max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font-size:clamp(17px,1.6vw,20px);font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 26px var(--sans);color:var(--amber);flex:none;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mist);padding:0 0 22px;max-width:70ch}
+
+.cta{text-align:left}
+.cta h2{font-size:clamp(38px,5.6vw,76px)}
+.cta .hero-cta{margin-top:32px}
+
+footer{padding:36px var(--pad);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim);background:rgba(10,13,18,.8)}
+footer a:hover{color:var(--cream)}
+footer .legal{flex-basis:100%;font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="../" aria-label="MayOS by La May"><img src="../../brand/mayos-logo-on-dark.svg" alt="MayOS" width="119" height="28"><span>by La May</span></a>
+  <nav>
+    <a href="#departments">Phòng ban</a>
+    <a href="#revenue">Doanh thu</a>
+    <a href="#cost">Chi phí</a>
+    <a href="#control">Kiểm soát</a>
+    <a href="#roi">Tính lợi ích</a>
+  </nav>
+  <div class="nav-r">
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div>
+    <a class="btn small primary" href="../#contact">Đặt lịch demo</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap" style="width:100%">
+    <div class="eyebrow" data-hero>Lợi ích cho khách sạn đối tác</div>
+    <h1>
+      <span class="line"><span>Một hệ thống.</span></span>
+      <span class="line"><span>Mọi phòng ban.</span></span>
+      <span class="line"><span>Rõ <em>từng đồng</em>.</span></span>
+    </h1>
+    <p class="lede" data-hero>MayOS gom lễ tân, buồng phòng, kỹ thuật, nhân sự, kế toán và bán phòng trực tiếp vào một nền tảng — được xây và chạy thật mỗi ngày tại La May Hotel. Trang này trả lời ba câu hỏi: hỗ trợ ai, tăng doanh thu ở đâu, tiết kiệm được gì.</p>
+    <div class="hero-cta" data-hero>
+      <a class="btn primary magnetic" href="#roi"><span class="t">Tính thử cho khách sạn của tôi</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+      <a class="btn magnetic" href="../#contact">Đặt lịch demo</a>
+    </div>
+    <div class="proof">
+      <div data-hero><b data-out="heroRev">16–26 tr</b><span>doanh thu giữ lại hoặc tăng thêm mỗi tháng</span></div>
+      <div data-hero><b data-out="heroCost">5–8 tr</b><span>thất thoát và giờ công tiết kiệm mỗi tháng</span></div>
+      <div data-hero><b>0 ₫</b><span>mua máy chấm công — chấm công bằng QR</span></div>
+      <div data-hero><b><span data-count="8">8</span></b><span>phòng ban dùng chung một hệ thống</span></div>
+    </div>
+    <p class="fine" data-hero>Ước tính minh hoạ cho khách sạn mẫu 30 phòng, công suất 65%, giá phòng trung bình 900.000 ₫, 60% khách đặt qua OTA. Không phải cam kết kết quả.</p>
+  </div>
+</section>
+
+<section id="departments">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Hỗ trợ những ai</div>
+    <h2 data-reveal>Tám phòng ban. <em>Một</em> nguồn dữ liệu.</h2>
+    <p class="lede" data-reveal>Mỗi bộ phận chỉ thấy phần việc của mình, nhưng mọi thao tác chảy về cùng một nơi. Không còn sổ tay, file Excel và nhóm Zalo chạy song song.</p>
+    <div class="depts">
+      <article class="dept panel" data-card>
+        <span class="num">01</span><h3>Lễ tân</h3>
+        <p class="before"><b>Trước đây</b>Sổ tay, Excel, mở từng trang OTA để giữ phòng; gõ tay giấy tờ khách.</p>
+        <ul><li>Lịch phòng dạng timeline, đặt phòng đoàn</li><li>Đồng bộ tồn phòng với Booking.com &amp; Agoda</li><li>Quét giấy tờ tùy thân, hỗ trợ khai báo lưu trú</li><li>Mỗi khoản thu gắn với booking và tài khoản nhận</li></ul>
+        <p class="metric">≈ 2 phút nhập liệu tiết kiệm cho mỗi lượt khách</p>
+      </article>
+      <article class="dept panel" data-card>
+        <span class="num">02</span><h3>Buồng phòng</h3>
+        <p class="before"><b>Trước đây</b>Gọi điện, nhắn Zalo báo phòng sạch – bẩn; kiểm tra bằng lời.</p>
+        <ul><li>Trạng thái phòng theo thời gian thực</li><li>Checklist SOP cho từng loại phòng</li><li>Kiểm tra chất lượng bằng ảnh chụp</li></ul>
+        <p class="metric">Lễ tân biết ngay phòng nào bán được</p>
+      </article>
+      <article class="dept panel" data-card>
+        <span class="num">03</span><h3>Kỹ thuật</h3>
+        <p class="before"><b>Trước đây</b>Sự cố báo miệng, dễ quên; phòng hỏng bị khoá nhiều ngày.</p>
+        <ul><li>Báo sự cố kèm ảnh, người phụ trách</li><li>Hạn xử lý và cảnh báo trễ hạn</li><li>Lịch sử sự cố theo từng phòng</li></ul>
+        <p class="metric">Giữ lại 2–4 đêm phòng mỗi tháng</p>
+      </article>
+      <article class="dept panel" data-card>
+        <span class="num">04</span><h3>Nhân sự</h3>
+        <p class="before"><b>Trước đây</b>Mua máy chấm công; cuối tháng ghép Excel để tính lương.</p>
+        <ul><li>Chấm công QR trên điện thoại, máy tính bảng</li><li>Phân ca, ca trực, bàn giao ca</li><li>Bảng lương và phiếu lương từ dữ liệu chấm công</li></ul>
+        <p class="metric">0 ₫ phần cứng chấm công</p>
+      </article>
+      <article class="dept panel" data-card>
+        <span class="num">05</span><h3>Kế toán</h3>
+        <p class="before"><b>Trước đây</b>Tiền về nhiều kênh, cuối tháng mất nhiều ngày đối chiếu.</p>
+        <ul><li>Tự phát hiện khoản thu lệch, cọc chưa hoàn</li><li>Sổ chi theo hạng mục, báo cáo lãi lỗ</li><li>Báo cáo thuế hộ kinh doanh, đối soát ngân hàng</li></ul>
+        <p class="metric">Đối soát tháng từ ~3 ngày còn ~nửa ngày</p>
+      </article>
+      <article class="dept panel" data-card>
+        <span class="num">06</span><h3>Đặt phòng &amp; Kinh doanh</h3>
+        <p class="before"><b>Trước đây</b>Phụ thuộc OTA; tin nhắn ngoài giờ không ai trả lời.</p>
+        <ul><li>Website thương hiệu, đặt phòng trực tiếp có cọc online</li><li>Lammy trả lời khách 24/7</li><li>Khách hàng thân thiết, cộng tác viên, khuyến mãi</li></ul>
+        <p class="metric">Giảm phụ thuộc hoa hồng OTA</p>
+      </article>
+      <article class="dept panel" data-card>
+        <span class="num">07</span><h3>Dịch vụ &amp; F&amp;B</h3>
+        <p class="before"><b>Trước đây</b>Order ghi giấy, quên tính vào hoá đơn khi trả phòng.</p>
+        <ul><li>Bán hàng tại quầy, ghi thẳng vào phòng</li><li>Khách tự xem menu, đặt dịch vụ qua Stay</li></ul>
+        <p class="metric">Không sót dịch vụ khi trả phòng</p>
+      </article>
+      <article class="dept panel" data-card>
+        <span class="num">08</span><h3>Chủ &amp; Ban điều hành</h3>
+        <p class="before"><b>Trước đây</b>Phải có mặt hoặc gọi điện hỏi; số liệu mỗi nơi một kiểu.</p>
+        <ul><li>Doanh thu, công nợ, lãi lỗ từ xa</li><li>Phân quyền theo vai trò và theo cơ sở</li><li>Nhật ký thao tác cho mọi thay đổi quan trọng</li></ul>
+        <p class="metric">Một tài khoản, nhiều cơ sở</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="revenue">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Tăng doanh thu</div>
+    <h2 data-reveal>Tiền vào thêm từ <em>năm</em> chỗ.</h2>
+    <p class="lede" data-reveal>Số bên phải là ước tính mỗi tháng (mức thận trọng – mức kỳ vọng), tự cập nhật theo số liệu anh/chị nhập ở máy tính bên dưới.</p>
+    <div class="levers">
+      <div class="lever" data-reveal>
+        <span class="idx">R1</span>
+        <div><h3>Kéo khách từ OTA về kênh trực tiếp</h3>
+          <p>Website đặt phòng của chính khách sạn, ưu đãi cho khách đặt thẳng, Lammy trả lời ngay và dữ liệu khách cũ để mời quay lại.</p>
+          <details><summary>Cách tính</summary><p>Đêm phòng qua OTA × 8–12% chuyển về trực tiếp × giá phòng × hoa hồng OTA. Chưa trừ phí cổng thanh toán khoảng 1–2%.</p></details></div>
+        <div class="val"><b data-out="direct">–</b><span>mỗi tháng</span></div>
+      </div>
+      <div class="lever" data-reveal>
+        <span class="idx">R2</span>
+        <div><h3>Không bỏ lỡ khách hỏi ngoài giờ</h3>
+          <p>Lammy trả lời trong vài giây lúc nửa đêm hay sáng sớm, báo phòng trống và hướng khách sang đặt trực tiếp. Ca đêm không phải trực tin nhắn.</p>
+          <details><summary>Cách tính</summary><p>Thêm 0,9–1,3% số lượt đặt nhờ trả lời nhanh × 1,3 đêm × giá phòng.</p></details></div>
+        <div class="val"><b data-out="off">–</b><span>mỗi tháng</span></div>
+      </div>
+      <div class="lever" data-reveal>
+        <span class="idx">R3</span>
+        <div><h3>Giảm rủi ro bán trùng phòng</h3>
+          <p>Tồn phòng đồng bộ trực tiếp với Booking.com và Agoda mỗi khi đặt, huỷ hay đổi phòng. Giảm rủi ro, không phải loại bỏ tuyệt đối.</p>
+          <details><summary>Cách tính</summary><p>Mỗi ca bán trùng tốn 1,5–2,5 triệu ₫ (chuyển khách, bồi thường, xe) chưa kể điểm đánh giá. Giả định tránh được 1 ca/tháng cho mỗi 30 phòng, tỷ lệ theo lượng khách OTA.</p></details></div>
+        <div class="val"><b data-out="ob">–</b><span>mỗi tháng</span></div>
+      </div>
+      <div class="lever" data-reveal>
+        <span class="idx">R4</span>
+        <div><h3>Bán thêm dịch vụ, không sót khi tính tiền</h3>
+          <p>Khách tự đặt đồ uống, thuê xe, giặt là qua ứng dụng Stay; quầy bán hàng ghi thẳng vào phòng nên trả phòng không bị sót.</p>
+          <details><summary>Cách tính</summary><p>Số lượt đặt × 5–10% mua thêm dịch vụ × 150.000 ₫ trung bình.</p></details></div>
+        <div class="val"><b data-out="up">–</b><span>mỗi tháng</span></div>
+      </div>
+      <div class="lever" data-reveal>
+        <span class="idx">R5</span>
+        <div><h3>Phòng hỏng được sửa nhanh hơn</h3>
+          <p>Sự cố có người phụ trách và hạn chót, nên phòng phải khoá vì hỏng quay lại bán sớm hơn.</p>
+          <details><summary>Cách tính</summary><p>Giữ lại 2–4 đêm phòng mỗi tháng cho mỗi 30 phòng × giá phòng.</p></details></div>
+        <div class="val"><b data-out="ooo">–</b><span>mỗi tháng</span></div>
+      </div>
+    </div>
+    <div class="sum" data-reveal><span class="fine">Cộng R1 → R5</span><b data-out="sumRev">–</b></div>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Giảm chi phí</div>
+    <h2 data-reveal>Bớt thất thoát. Bớt <em>giờ công</em> vô ích.</h2>
+    <p class="lede" data-reveal>Với khách sạn nhỏ, giờ công tiết kiệm thường không thành tiền mặt giảm ngay — nó thành thời gian nhân viên dành để chăm khách và bán thêm. Chúng tôi vẫn quy đổi ra tiền để bạn dễ so sánh.</p>
+    <div class="levers">
+      <div class="lever" data-reveal>
+        <span class="idx">C1</span>
+        <div><h3>Bịt chỗ thất thoát doanh thu</h3>
+          <p>Mỗi khoản thu gắn với booking và tài khoản nhận; hệ thống tự báo booking còn nợ, thu thừa hay cọc chưa hoàn. Dịch vụ quên tính, khoản thu không ghi sổ khó lọt qua hơn.</p>
+          <details><summary>Cách tính</summary><p>Thu hồi 0,3–0,6% doanh thu phòng. Đây là giả định thận trọng, không phải số đo của một khách sạn cụ thể.</p></details></div>
+        <div class="val"><b data-out="leak">–</b><span>mỗi tháng</span></div>
+      </div>
+      <div class="lever" data-reveal>
+        <span class="idx">C2</span>
+        <div><h3>Lễ tân bớt nhập liệu, bàn giao ca nhanh</h3>
+          <p>Quét giấy tờ tự điền thông tin khách; cuối ca hệ thống tổng hợp sẵn tiền mặt và việc tồn.</p>
+          <details><summary>Cách tính</summary><p>(Lượt khách × 2–3 phút + 90 ca/tháng × 15 phút mỗi cơ sở) × 35.000 ₫/giờ.</p></details></div>
+        <div class="val"><b data-out="desk">–</b><span>mỗi tháng</span></div>
+      </div>
+      <div class="lever" data-reveal>
+        <span class="idx">C3</span>
+        <div><h3>Kế toán thôi làm lương và đối soát bằng Excel</h3>
+          <p>Bảng lương sinh từ chấm công; tiền về được đối chiếu theo từng tài khoản và booking ngay trong tháng.</p>
+          <details><summary>Cách tính</summary><p>(Khoảng 0,8 giờ làm lương mỗi nhân viên − 3 giờ kiểm tra + 8 giờ + 0,4 giờ mỗi phòng cho đối soát) × 60.000 ₫/giờ.</p></details></div>
+        <div class="val"><b data-out="acc">–</b><span>mỗi tháng</span></div>
+      </div>
+      <div class="lever" data-reveal>
+        <span class="idx">C4</span>
+        <div><h3>Không mua máy chấm công</h3>
+          <p>Nhân viên quét mã QR trên điện thoại hoặc máy tính bảng sẵn có. Không lắp đặt, không bảo trì thiết bị.</p>
+          <details><summary>Cách tính</summary><p>Tham khảo 3–8 triệu ₫ cho một máy chấm công vân tay/khuôn mặt kèm phần mềm, nhân số cơ sở. Chi phí một lần.</p></details></div>
+        <div class="val"><b data-out="hw">–</b><span>một lần</span></div>
+      </div>
+      <div class="lever soft" data-reveal>
+        <span class="idx">C5</span>
+        <div><h3>Gộp các phần mềm rời</h3>
+          <p>Quản lý phòng, kênh OTA, website đặt phòng, chatbot, chấm công, bán hàng — trong một hệ thống thay vì năm sáu tài khoản riêng.</p>
+          <details><summary>Cách tính</summary><p>Bằng số tiền phần mềm hiện tại mà MayOS thay thế được. Nhập ở máy tính bên dưới; mặc định là 0.</p></details></div>
+        <div class="val"><b data-out="soft">–</b><span>mỗi tháng</span></div>
+      </div>
+    </div>
+    <div class="sum" data-reveal><span class="fine">Cộng C1 → C3 và C5 (mỗi tháng)</span><b data-out="sumCost">–</b></div>
+  </div>
+</section>
+
+<section id="control">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Kiểm soát</div>
+    <h2 data-reveal>Câu hỏi của chủ khách sạn, <em>có sẵn</em> câu trả lời.</h2>
+    <p class="lede" data-reveal>Không phải mọi giá trị đều quy được ra tiền. Phần lớn là bạn biết chuyện gì đang xảy ra mà không cần có mặt.</p>
+    <div class="qa">
+      <div data-qa><h4>Hôm nay thu được bao nhiêu, vào tài khoản nào?</h4><p>Dòng tiền theo ngày, theo tài khoản nhận, theo người thu.</p></div>
+      <div data-qa><h4>Booking nào khách còn nợ, ai phải hoàn cọc?</h4><p>Danh sách thanh toán cần xử lý tự cập nhật.</p></div>
+      <div data-qa><h4>Tháng này lãi hay lỗ? Bao nhiêu % công suất thì hoà vốn?</h4><p>Báo cáo lãi lỗ theo tháng, điểm hoà vốn, ADR, RevPAR.</p></div>
+      <div data-qa><h4>Ai đã sửa giá, ai xoá booking này?</h4><p>Nhật ký thao tác; booking không xoá cứng được.</p></div>
+      <div data-qa><h4>Phòng đã dọn đúng chuẩn chưa?</h4><p>Kiểm tra chất lượng bằng ảnh, theo checklist.</p></div>
+      <div data-qa><h4>Sự cố phòng 203 xử lý đến đâu rồi?</h4><p>Người phụ trách, hạn chót, cảnh báo khi trễ.</p></div>
+      <div data-qa><h4>Ca trước bàn giao những gì?</h4><p>Biên bản bàn giao ca, tiền mặt cuối ca.</p></div>
+      <div data-qa><h4>Cơ sở nào trong chuỗi đang làm tốt, cơ sở nào yếu?</h4><p>Cùng bộ chỉ số, cùng quy trình cho mọi cơ sở.</p></div>
+      <div data-qa><h4>Nhân viên mới bao lâu thì làm được?</h4><p>Giao diện tiếng Việt, thao tác chính trên điện thoại, mỗi vai trò chỉ thấy việc của mình.</p></div>
+      <div data-qa><h4>Thuế hộ kinh doanh quý này bao nhiêu?</h4><p>Báo cáo thuế và đối soát ngân hàng, xuất Excel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <div class="roi-head">
+      <div>
+        <div class="eyebrow" data-reveal>Máy tính lợi ích</div>
+        <h2 data-reveal>Tính bằng <em>số của bạn</em>.</h2>
+        <p class="lede" data-reveal>Kéo các thanh trượt theo khách sạn của anh/chị. Mọi con số trên trang này sẽ tính lại theo. Kết quả chỉ nằm trên trình duyệt của bạn, không gửi đi đâu.</p>
+      </div>
+      <div class="spacer" aria-hidden="true"></div>
+    </div>
+    <div class="roi-grid">
+      <form class="inputs panel" id="calc" data-reveal onsubmit="return false">
+        <h3>Khách sạn của bạn</h3>
+        <div class="rng"><div class="row"><label for="in-rooms">Tổng số phòng</label><output for="in-rooms" data-o="rooms"></output></div>
+          <input type="range" id="in-rooms" name="rooms" min="5" max="300" step="1" value="30"></div>
+        <div class="rng"><div class="row"><label for="in-props">Số cơ sở</label><output for="in-props" data-o="props"></output></div>
+          <input type="range" id="in-props" name="props" min="1" max="20" step="1" value="1"></div>
+        <div class="rng"><div class="row"><label for="in-occ">Công suất phòng trung bình</label><output for="in-occ" data-o="occ"></output></div>
+          <input type="range" id="in-occ" name="occ" min="20" max="95" step="1" value="65"></div>
+        <div class="rng"><div class="row"><label for="in-adr">Giá phòng trung bình mỗi đêm</label><output for="in-adr" data-o="adr"></output></div>
+          <input type="range" id="in-adr" name="adr" min="300000" max="5000000" step="50000" value="900000"></div>
+        <div class="rng"><div class="row"><label for="in-ota">Tỷ lệ đêm phòng bán qua OTA</label><output for="in-ota" data-o="ota"></output></div>
+          <input type="range" id="in-ota" name="ota" min="0" max="95" step="1" value="60"></div>
+        <div class="rng"><div class="row"><label for="in-comm">Hoa hồng OTA trung bình</label><output for="in-comm" data-o="comm"></output></div>
+          <input type="range" id="in-comm" name="comm" min="10" max="25" step="0.5" value="17"></div>
+        <div class="rng"><div class="row"><label for="in-staff">Số nhân viên</label><output for="in-staff" data-o="staff"></output></div>
+          <input type="range" id="in-staff" name="staff" min="3" max="300" step="1" value="20"></div>
+        <div class="rng"><div class="row"><label for="in-soft">Phần mềm đang trả mỗi tháng mà MayOS thay được</label><output for="in-soft" data-o="soft"></output></div>
+          <input type="range" id="in-soft" name="soft" min="0" max="20000000" step="250000" value="0">
+          <small>Ví dụ: phần mềm quản lý phòng, channel manager, booking engine, chatbot, chấm công.</small></div>
+        <button type="button" class="reset" id="reset">Đặt lại về khách sạn mẫu</button>
+      </form>
+      <div class="result panel" data-reveal aria-live="polite">
+        <h3>Ước tính lợi ích mỗi tháng</h3>
+        <div class="total" data-out="total">–</div>
+        <div class="total-sub"><span><i class="lbl">Mỗi năm:</i> <b data-out="year">–</b></span><span><i class="lbl">Một lần:</i> <b data-out="hw2">–</b></span></div>
+        <ul class="bars" id="bars"></ul>
+        <div class="legend"><span>Thận trọng</span><span>Kỳ vọng</span></div>
+        <a class="btn primary magnetic" href="../#contact"><span class="t">Trao đổi với số liệu này</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <p class="fine">Chưa trừ phí sử dụng MayOS. Giờ công tiết kiệm là giá trị quy đổi. Kết quả thực tế phụ thuộc vào thị trường và cách vận hành của từng cơ sở.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Bằng chứng</div>
+    <h2 data-reveal>Không phải phần mềm viết trên giấy. MayOS <em>chạy thật</em> mỗi ngày.</h2>
+    <p class="lede" data-reveal>La May Hotel vận hành hằng ngày trên MayOS. Mỗi tính năng bắt đầu từ một vấn đề thật ở quầy lễ tân hay trên hành lang — và chỉ được giữ lại khi nhân viên thật sự dùng nó.</p>
+    <div class="story">
+      <article class="panel" data-card><span class="k">Vấn đề thật</span><h3>Đổi loại phòng làm lệch tổng tiền</h3><p>Lễ tân đổi phòng cho khách và phụ phí bị rơi mất. MayOS giờ tự tính lại tổng tiền gồm cả dịch vụ, và có bài kiểm thử để lỗi không quay lại.</p></article>
+      <article class="panel" data-card><span class="k">Vấn đề thật</span><h3>Tiền về nhiều tài khoản, khó đối chiếu</h3><p>Mỗi khoản thu giờ gắn với tài khoản nhận; báo cáo thuế và đối soát ngân hàng ra cùng một chỗ.</p></article>
+      <article class="panel" data-card><span class="k">Vấn đề thật</span><h3>Khách nhắn lúc nửa đêm</h3><p>Lammy trả lời thay ca đêm, báo phòng trống và hướng dẫn đặt phòng; chuyển cho nhân viên khi cần người thật.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Triển khai</div>
+    <h2 data-reveal>Từ buổi gặp đầu tiên đến <em>ca trực đầu tiên</em>.</h2>
+    <div class="steps">
+      <div class="step" data-reveal><h4>Khảo sát</h4><p>Hiểu hiện trạng, quy trình và phần mềm bạn đang dùng.</p></div>
+      <div class="step" data-reveal><h4>Thiết lập</h4><p>Cấu hình phòng, giá, tài khoản nhận tiền, kết nối OTA, nhập nhân sự.</p></div>
+      <div class="step" data-reveal><h4>Đào tạo theo vai trò</h4><p>Lễ tân, buồng phòng, kế toán, quản lý — mỗi người một phần việc.</p></div>
+      <div class="step" data-reveal><h4>Chạy thật &amp; đồng hành</h4><p>Chạy song song một thời gian ngắn rồi chuyển hẳn; cải tiến liên tục.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Câu hỏi thường gặp</div>
+    <h2 data-reveal>Những điều bạn <em>sẽ hỏi</em>.</h2>
+    <div class="faq" data-reveal>
+      <details><summary>Có cần mua phần cứng không?</summary><p>Không. MayOS chạy trên điện thoại, máy tính bảng và máy tính sẵn có. Chấm công bằng mã QR.</p></details>
+      <details><summary>MayOS có thay thế Booking.com, Agoda không?</summary><p>Không thay thế. MayOS đồng bộ tồn phòng với các OTA, đồng thời giúp bạn tăng dần tỷ trọng khách đặt trực tiếp.</p></details>
+      <details><summary>Dữ liệu của tôi có bị trộn với khách sạn khác không?</summary><p>Mỗi cơ sở là một không gian dữ liệu riêng, phân quyền theo cơ sở và theo vai trò.</p></details>
+      <details><summary>Nhân viên lớn tuổi có dùng được không?</summary><p>Giao diện tiếng Việt, thao tác chính trên điện thoại, và đã được chính đội ngũ La May dùng hằng ngày.</p></details>
+      <details><summary>Tôi có nhiều cơ sở, xem chung được không?</summary><p>Được. Một tài khoản quản lý nhiều cơ sở, mỗi cơ sở cấu hình riêng.</p></details>
+      <details><summary>Lammy có trả lời sai không?</summary><p>Lammy trả lời dựa trên thông tin khách sạn cung cấp và chuyển cho nhân viên khi không chắc chắn. Lammy hỗ trợ, không thay thế hoàn toàn con người.</p></details>
+      <details><summary>Các con số trên trang có chắc chắn không?</summary><p>Đây là ước tính minh hoạ với giả định ghi rõ ở từng mục. Chúng tôi chọn mức thận trọng làm số chính và sẵn sàng cùng bạn tính lại bằng số liệu thật.</p></details>
+      <details><summary>Chi phí sử dụng MayOS bao nhiêu?</summary><p>Tuỳ quy mô và các module bạn chọn. Hãy để lại thông tin để nhận báo giá phù hợp.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Bước tiếp theo</div>
+    <h2 data-reveal>Xem MayOS chạy với <em>dữ liệu của bạn</em>.</h2>
+    <p class="lede" data-reveal>Hẹn một buổi demo 30 phút, hoặc làm bài khảo sát ngắn để chúng tôi hiểu khách sạn của bạn trước.</p>
+    <div class="hero-cta" data-reveal>
+      <a class="btn primary magnetic" href="../#contact"><span class="t">Đặt lịch demo</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn magnetic" href="/survey/">Làm khảo sát 5 phút</a>
+      <a class="btn magnetic" href="../">Về trang MayOS</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 MayOS by La May Hotel · Est. 2025</span>
+  <span><a href="https://lamayhotel.com">lamayhotel.com</a> · by.lamayhotel.com</span>
+  <p class="legal">Các con số trên trang là ước tính minh hoạ dựa trên giả định nêu rõ, không phải cam kết kết quả. MayOS được phát triển và vận hành bởi Hộ kinh doanh Nguyễn Mạnh Hùng 6 (đăng ký ngày 24/12/2025, Hoa Lư, Ninh Bình, Việt Nam) · Liên hệ: hello@lamayhotel.com</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hasGSAP = typeof gsap !== "undefined";
+const state = { p:0, mx:0, my:0, bars:[0,0,0,0,0,0,0,0] }; // p: 0 mây → 1 khách sạn → 2 mạng lưới → 3 cột lợi ích → 4 chân trời
+let glRender = () => {};
+
+/* ---------------- Song ngữ Việt – Anh ---------------- */
+const EN = {
+"Phòng ban":"Departments","Doanh thu":"Revenue","Chi phí":"Costs","Kiểm soát":"Control","Tính lợi ích":"Calculator",
+"Đặt lịch demo":"Book a demo",
+"Lợi ích cho khách sạn đối tác":"Benefits for partner hotels",
+"Một hệ thống.":"One system.","Mọi phòng ban.":"Every department.","Rõ từng đồng.":"Every <em>dong</em> clear.",
+"MayOS gom lễ tân, buồng phòng, kỹ thuật, nhân sự, kế toán và bán phòng trực tiếp vào một nền tảng — được xây và chạy thật mỗi ngày tại La May Hotel. Trang này trả lời ba câu hỏi: hỗ trợ ai, tăng doanh thu ở đâu, tiết kiệm được gì.":"MayOS brings front desk, housekeeping, maintenance, HR, accounting and direct sales into one platform — built and run every day at La May Hotel. This page answers three questions: who it helps, where revenue grows, and what it saves.",
+"Tính thử cho khách sạn của tôi":"Calculate for my hotel",
+"doanh thu giữ lại hoặc tăng thêm mỗi tháng":"revenue kept or added per month",
+"thất thoát và giờ công tiết kiệm mỗi tháng":"leakage and labour saved per month",
+"mua máy chấm công — chấm công bằng QR":"spent on time clocks — staff check in by QR",
+"phòng ban dùng chung một hệ thống":"departments on one system",
+"Ước tính minh hoạ cho khách sạn mẫu 30 phòng, công suất 65%, giá phòng trung bình 900.000 ₫, 60% khách đặt qua OTA. Không phải cam kết kết quả.":"Illustrative estimate for a sample 30-room hotel at 65% occupancy, VND 900,000 average rate and 60% of nights sold via OTAs. Not a guarantee of results.",
+"Hỗ trợ những ai":"Who it helps",
+"Tám phòng ban. Một nguồn dữ liệu.":"Eight departments. <em>One</em> source of truth.",
+"Mỗi bộ phận chỉ thấy phần việc của mình, nhưng mọi thao tác chảy về cùng một nơi. Không còn sổ tay, file Excel và nhóm Zalo chạy song song.":"Each team sees only its own work, yet everything flows into one place. No more notebooks, spreadsheets and chat groups running in parallel.",
+"Lễ tân":"Front desk","Buồng phòng":"Housekeeping","Kỹ thuật":"Maintenance","Nhân sự":"HR","Kế toán":"Accounting","Đặt phòng & Kinh doanh":"Reservations &amp; Sales","Dịch vụ & F&B":"Services &amp; F&amp;B","Chủ & Ban điều hành":"Owners &amp; Management",
+"Trước đâySổ tay, Excel, mở từng trang OTA để giữ phòng; gõ tay giấy tờ khách.":"<b>Before</b>Notebooks, spreadsheets, logging into each OTA to block rooms; typing guest IDs by hand.",
+"Lịch phòng dạng timeline, đặt phòng đoàn":"Timeline room calendar, group bookings",
+"Đồng bộ tồn phòng với Booking.com & Agoda":"Inventory sync with Booking.com &amp; Agoda",
+"Quét giấy tờ tùy thân, hỗ trợ khai báo lưu trú":"ID scanning, help with residence declarations",
+"Mỗi khoản thu gắn với booking và tài khoản nhận":"Every payment tied to a booking and receiving account",
+"≈ 2 phút nhập liệu tiết kiệm cho mỗi lượt khách":"≈ 2 minutes of typing saved per guest",
+"Trước đâyGọi điện, nhắn Zalo báo phòng sạch – bẩn; kiểm tra bằng lời.":"<b>Before</b>Phone calls and chat messages for clean/dirty status; checks by word of mouth.",
+"Trạng thái phòng theo thời gian thực":"Real-time room status","Checklist SOP cho từng loại phòng":"SOP checklists per room type","Kiểm tra chất lượng bằng ảnh chụp":"Photo-based quality checks",
+"Lễ tân biết ngay phòng nào bán được":"Front desk knows instantly what can be sold",
+"Trước đâySự cố báo miệng, dễ quên; phòng hỏng bị khoá nhiều ngày.":"<b>Before</b>Issues reported verbally and forgotten; broken rooms blocked for days.",
+"Báo sự cố kèm ảnh, người phụ trách":"Issue reports with photos and an owner","Hạn xử lý và cảnh báo trễ hạn":"Deadlines and overdue alerts","Lịch sử sự cố theo từng phòng":"Issue history per room",
+"Giữ lại 2–4 đêm phòng mỗi tháng":"Win back 2–4 room nights a month",
+"Trước đâyMua máy chấm công; cuối tháng ghép Excel để tính lương.":"<b>Before</b>Buying time clocks; merging spreadsheets to run payroll.",
+"Chấm công QR trên điện thoại, máy tính bảng":"QR check-in on phones and tablets","Phân ca, ca trực, bàn giao ca":"Shifts, duty rosters, shift handover","Bảng lương và phiếu lương từ dữ liệu chấm công":"Payroll and payslips from attendance data",
+"0 ₫ phần cứng chấm công":"VND 0 on attendance hardware",
+"Trước đâyTiền về nhiều kênh, cuối tháng mất nhiều ngày đối chiếu.":"<b>Before</b>Money arrives through many channels; month-end reconciliation takes days.",
+"Tự phát hiện khoản thu lệch, cọc chưa hoàn":"Automatic flags for mismatched payments and unreturned deposits","Sổ chi theo hạng mục, báo cáo lãi lỗ":"Expense ledger by category, P&amp;L report","Báo cáo thuế hộ kinh doanh, đối soát ngân hàng":"Household-business tax report, bank reconciliation",
+"Đối soát tháng từ ~3 ngày còn ~nửa ngày":"Monthly reconciliation from ~3 days to ~half a day",
+"Trước đâyPhụ thuộc OTA; tin nhắn ngoài giờ không ai trả lời.":"<b>Before</b>Dependent on OTAs; after-hours messages go unanswered.",
+"Website thương hiệu, đặt phòng trực tiếp có cọc online":"Branded website, direct booking with online deposit","Lammy trả lời khách 24/7":"Lammy answers guests 24/7","Khách hàng thân thiết, cộng tác viên, khuyến mãi":"Loyal guests, affiliates, promotions",
+"Giảm phụ thuộc hoa hồng OTA":"Less reliance on OTA commission",
+"Trước đâyOrder ghi giấy, quên tính vào hoá đơn khi trả phòng.":"<b>Before</b>Orders on paper, forgotten at check-out.",
+"Bán hàng tại quầy, ghi thẳng vào phòng":"Point of sale that posts straight to the room","Khách tự xem menu, đặt dịch vụ qua Stay":"Guests browse the menu and order via Stay",
+"Không sót dịch vụ khi trả phòng":"Nothing missed at check-out",
+"Trước đâyPhải có mặt hoặc gọi điện hỏi; số liệu mỗi nơi một kiểu.":"<b>Before</b>Being on site or phoning to ask; every property reports differently.",
+"Doanh thu, công nợ, lãi lỗ từ xa":"Revenue, receivables and P&amp;L from anywhere","Phân quyền theo vai trò và theo cơ sở":"Permissions by role and by property","Nhật ký thao tác cho mọi thay đổi quan trọng":"Audit log for every important change",
+"Một tài khoản, nhiều cơ sở":"One account, many properties",
+"Tăng doanh thu":"Grow revenue",
+"Tiền vào thêm từ năm chỗ.":"More money in, from <em>five</em> places.",
+"Số bên phải là ước tính mỗi tháng (mức thận trọng – mức kỳ vọng), tự cập nhật theo số liệu anh/chị nhập ở máy tính bên dưới.":"Figures on the right are monthly estimates (conservative – expected) and update from the numbers you enter in the calculator below.",
+"Kéo khách từ OTA về kênh trực tiếp":"Shift guests from OTAs to direct",
+"Website đặt phòng của chính khách sạn, ưu đãi cho khách đặt thẳng, Lammy trả lời ngay và dữ liệu khách cũ để mời quay lại.":"Your own booking website, perks for booking direct, Lammy replying instantly, and past-guest data to invite people back.",
+"Cách tính":"How it's calculated",
+"Đêm phòng qua OTA × 8–12% chuyển về trực tiếp × giá phòng × hoa hồng OTA. Chưa trừ phí cổng thanh toán khoảng 1–2%.":"OTA room nights × 8–12% moved to direct × room rate × OTA commission. Before payment gateway fees of about 1–2%.",
+"mỗi tháng":"per month","một lần":"one-off",
+"Không bỏ lỡ khách hỏi ngoài giờ":"Never miss an after-hours enquiry",
+"Lammy trả lời trong vài giây lúc nửa đêm hay sáng sớm, báo phòng trống và hướng khách sang đặt trực tiếp. Ca đêm không phải trực tin nhắn.":"Lammy replies within seconds at midnight or dawn, shares availability and guides guests to book direct. The night shift no longer watches the inbox.",
+"Thêm 0,9–1,3% số lượt đặt nhờ trả lời nhanh × 1,3 đêm × giá phòng.":"0.9–1.3% more bookings from fast replies × 1.3 nights × room rate.",
+"Giảm rủi ro bán trùng phòng":"Lower overbooking risk",
+"Tồn phòng đồng bộ trực tiếp với Booking.com và Agoda mỗi khi đặt, huỷ hay đổi phòng. Giảm rủi ro, không phải loại bỏ tuyệt đối.":"Inventory syncs directly with Booking.com and Agoda on every booking, cancellation or room change. It reduces the risk; it does not remove it entirely.",
+"Mỗi ca bán trùng tốn 1,5–2,5 triệu ₫ (chuyển khách, bồi thường, xe) chưa kể điểm đánh giá. Giả định tránh được 1 ca/tháng cho mỗi 30 phòng, tỷ lệ theo lượng khách OTA.":"Each overbooking costs VND 1.5–2.5M (relocation, compensation, transport) plus review damage. Assumes one case avoided per month per 30 rooms, scaled by OTA share.",
+"Bán thêm dịch vụ, không sót khi tính tiền":"Sell more services, miss nothing at billing",
+"Khách tự đặt đồ uống, thuê xe, giặt là qua ứng dụng Stay; quầy bán hàng ghi thẳng vào phòng nên trả phòng không bị sót.":"Guests order drinks, bikes and laundry in the Stay app; the point of sale posts to the room so nothing slips at check-out.",
+"Số lượt đặt × 5–10% mua thêm dịch vụ × 150.000 ₫ trung bình.":"Bookings × 5–10% buying an extra service × VND 150,000 average.",
+"Phòng hỏng được sửa nhanh hơn":"Broken rooms fixed faster",
+"Sự cố có người phụ trách và hạn chót, nên phòng phải khoá vì hỏng quay lại bán sớm hơn.":"Every issue has an owner and a deadline, so blocked rooms return to sale sooner.",
+"Giữ lại 2–4 đêm phòng mỗi tháng cho mỗi 30 phòng × giá phòng.":"2–4 room nights won back per month per 30 rooms × room rate.",
+"Cộng R1 → R5":"Total R1 → R5",
+"Giảm chi phí":"Cut costs",
+"Bớt thất thoát. Bớt giờ công vô ích.":"Less leakage. Fewer <em>wasted hours</em>.",
+"Với khách sạn nhỏ, giờ công tiết kiệm thường không thành tiền mặt giảm ngay — nó thành thời gian nhân viên dành để chăm khách và bán thêm. Chúng tôi vẫn quy đổi ra tiền để bạn dễ so sánh.":"For small hotels, saved hours rarely turn into an immediate cash saving — they become time your team spends on guests and upselling. We still convert them to money so you can compare.",
+"Bịt chỗ thất thoát doanh thu":"Plug revenue leakage",
+"Mỗi khoản thu gắn với booking và tài khoản nhận; hệ thống tự báo booking còn nợ, thu thừa hay cọc chưa hoàn. Dịch vụ quên tính, khoản thu không ghi sổ khó lọt qua hơn.":"Every payment is tied to a booking and a receiving account; the system flags balances due, overpayments and unreturned deposits. Forgotten charges and unrecorded takings are much harder to miss.",
+"Thu hồi 0,3–0,6% doanh thu phòng. Đây là giả định thận trọng, không phải số đo của một khách sạn cụ thể.":"Recover 0.3–0.6% of room revenue. A cautious assumption, not a measurement from any specific hotel.",
+"Lễ tân bớt nhập liệu, bàn giao ca nhanh":"Less typing at the desk, faster handovers",
+"Quét giấy tờ tự điền thông tin khách; cuối ca hệ thống tổng hợp sẵn tiền mặt và việc tồn.":"ID scans fill in guest details; at shift end the system summarises cash and open tasks.",
+"(Lượt khách × 2–3 phút + 90 ca/tháng × 15 phút mỗi cơ sở) × 35.000 ₫/giờ.":"(Guests × 2–3 min + 90 shifts/month × 15 min per property) × VND 35,000/hour.",
+"Kế toán thôi làm lương và đối soát bằng Excel":"Accounting stops doing payroll and reconciliation in Excel",
+"Bảng lương sinh từ chấm công; tiền về được đối chiếu theo từng tài khoản và booking ngay trong tháng.":"Payroll comes from attendance; incoming money is matched by account and booking during the month.",
+"(Khoảng 0,8 giờ làm lương mỗi nhân viên − 3 giờ kiểm tra + 8 giờ + 0,4 giờ mỗi phòng cho đối soát) × 60.000 ₫/giờ.":"(About 0.8 payroll hours per employee − 3 review hours + 8 hours + 0.4 hours per room for reconciliation) × VND 60,000/hour.",
+"Không mua máy chấm công":"No time clocks to buy",
+"Nhân viên quét mã QR trên điện thoại hoặc máy tính bảng sẵn có. Không lắp đặt, không bảo trì thiết bị.":"Staff scan a QR code on an existing phone or tablet. Nothing to install or maintain.",
+"Tham khảo 3–8 triệu ₫ cho một máy chấm công vân tay/khuôn mặt kèm phần mềm, nhân số cơ sở. Chi phí một lần.":"Reference price VND 3–8M for a fingerprint/face terminal with software, times the number of properties. One-off cost.",
+"Gộp các phần mềm rời":"Consolidate separate software",
+"Quản lý phòng, kênh OTA, website đặt phòng, chatbot, chấm công, bán hàng — trong một hệ thống thay vì năm sáu tài khoản riêng.":"PMS, OTA channels, booking website, chatbot, attendance, point of sale — one system instead of five or six separate accounts.",
+"Bằng số tiền phần mềm hiện tại mà MayOS thay thế được. Nhập ở máy tính bên dưới; mặc định là 0.":"Equal to the software spend MayOS can replace. Enter it in the calculator below; defaults to 0.",
+"Cộng C1 → C3 và C5 (mỗi tháng)":"Total C1 → C3 and C5 (monthly)",
+"Câu hỏi của chủ khách sạn, có sẵn câu trả lời.":"Owners' questions, <em>already</em> answered.",
+"Không phải mọi giá trị đều quy được ra tiền. Phần lớn là bạn biết chuyện gì đang xảy ra mà không cần có mặt.":"Not all value converts to money. Mostly, you know what is happening without being there.",
+"Hôm nay thu được bao nhiêu, vào tài khoản nào?":"How much came in today, and into which account?",
+"Dòng tiền theo ngày, theo tài khoản nhận, theo người thu.":"Cash flow by day, by receiving account, by staff member.",
+"Booking nào khách còn nợ, ai phải hoàn cọc?":"Which bookings still owe money, who needs a deposit back?",
+"Danh sách thanh toán cần xử lý tự cập nhật.":"A self-updating list of payments needing attention.",
+"Tháng này lãi hay lỗ? Bao nhiêu % công suất thì hoà vốn?":"Profit or loss this month? What occupancy breaks even?",
+"Báo cáo lãi lỗ theo tháng, điểm hoà vốn, ADR, RevPAR.":"Monthly P&amp;L, break-even point, ADR, RevPAR.",
+"Ai đã sửa giá, ai xoá booking này?":"Who changed the price, who deleted this booking?",
+"Nhật ký thao tác; booking không xoá cứng được.":"An audit log; bookings cannot be hard-deleted.",
+"Phòng đã dọn đúng chuẩn chưa?":"Was the room cleaned to standard?",
+"Kiểm tra chất lượng bằng ảnh, theo checklist.":"Photo quality checks against a checklist.",
+"Sự cố phòng 203 xử lý đến đâu rồi?":"Where is the room 203 repair at?",
+"Người phụ trách, hạn chót, cảnh báo khi trễ.":"An owner, a deadline, an alert when late.",
+"Ca trước bàn giao những gì?":"What did the last shift hand over?",
+"Biên bản bàn giao ca, tiền mặt cuối ca.":"Shift handover notes and end-of-shift cash.",
+"Cơ sở nào trong chuỗi đang làm tốt, cơ sở nào yếu?":"Which property in the group is doing well, which is struggling?",
+"Cùng bộ chỉ số, cùng quy trình cho mọi cơ sở.":"The same metrics and processes at every property.",
+"Nhân viên mới bao lâu thì làm được?":"How fast can a new hire get going?",
+"Giao diện tiếng Việt, thao tác chính trên điện thoại, mỗi vai trò chỉ thấy việc của mình.":"Vietnamese interface, key actions on the phone, each role sees only its own work.",
+"Thuế hộ kinh doanh quý này bao nhiêu?":"What is this quarter's household-business tax?",
+"Báo cáo thuế và đối soát ngân hàng, xuất Excel.":"Tax report and bank reconciliation, exported to Excel.",
+"Máy tính lợi ích":"Benefit calculator",
+"Tính bằng số của bạn.":"Run it with <em>your numbers</em>.",
+"Kéo các thanh trượt theo khách sạn của anh/chị. Mọi con số trên trang này sẽ tính lại theo. Kết quả chỉ nằm trên trình duyệt của bạn, không gửi đi đâu.":"Move the sliders to match your hotel. Every figure on this page recalculates. Results stay in your browser and are not sent anywhere.",
+"Khách sạn của bạn":"Your hotel",
+"Tổng số phòng":"Total rooms","Số cơ sở":"Properties","Công suất phòng trung bình":"Average occupancy","Giá phòng trung bình mỗi đêm":"Average nightly rate",
+"Tỷ lệ đêm phòng bán qua OTA":"Share of nights sold via OTAs","Hoa hồng OTA trung bình":"Average OTA commission","Số nhân viên":"Staff",
+"Phần mềm đang trả mỗi tháng mà MayOS thay được":"Monthly software spend MayOS can replace",
+"Ví dụ: phần mềm quản lý phòng, channel manager, booking engine, chatbot, chấm công.":"For example: PMS, channel manager, booking engine, chatbot, attendance.",
+"Đặt lại về khách sạn mẫu":"Reset to the sample hotel",
+"Ước tính lợi ích mỗi tháng":"Estimated monthly benefit",
+"Mỗi năm:":"Per year:","Một lần:":"One-off:","Thận trọng":"Conservative","Kỳ vọng":"Expected",
+"Trao đổi với số liệu này":"Discuss these numbers",
+"Chưa trừ phí sử dụng MayOS. Giờ công tiết kiệm là giá trị quy đổi. Kết quả thực tế phụ thuộc vào thị trường và cách vận hành của từng cơ sở.":"Before MayOS fees. Saved hours are a converted value. Actual results depend on each property's market and operations.",
+"Bằng chứng":"Proof",
+"Không phải phần mềm viết trên giấy. MayOS chạy thật mỗi ngày.":"Not software on paper. MayOS <em>runs for real</em>, every day.",
+"La May Hotel vận hành hằng ngày trên MayOS. Mỗi tính năng bắt đầu từ một vấn đề thật ở quầy lễ tân hay trên hành lang — và chỉ được giữ lại khi nhân viên thật sự dùng nó.":"La May Hotel runs on MayOS every day. Each feature starts from a real problem at the desk or in the hallway — and stays only if the team actually uses it.",
+"Vấn đề thật":"Real problem",
+"Đổi loại phòng làm lệch tổng tiền":"A room change broke the total",
+"Lễ tân đổi phòng cho khách và phụ phí bị rơi mất. MayOS giờ tự tính lại tổng tiền gồm cả dịch vụ, và có bài kiểm thử để lỗi không quay lại.":"The desk moved a guest to another room type and an extra fee vanished. MayOS now recalculates totals including services, with a test so the bug cannot return.",
+"Tiền về nhiều tài khoản, khó đối chiếu":"Money landing in many accounts",
+"Mỗi khoản thu giờ gắn với tài khoản nhận; báo cáo thuế và đối soát ngân hàng ra cùng một chỗ.":"Every payment is now tied to its receiving account; tax reporting and bank reconciliation come from one place.",
+"Khách nhắn lúc nửa đêm":"Guests messaging at midnight",
+"Lammy trả lời thay ca đêm, báo phòng trống và hướng dẫn đặt phòng; chuyển cho nhân viên khi cần người thật.":"Lammy covers the night shift, shares availability and guides the booking; it hands over to staff when a person is needed.",
+"Triển khai":"Rollout",
+"Từ buổi gặp đầu tiên đến ca trực đầu tiên.":"From first meeting to <em>first shift</em>.",
+"Khảo sát":"Discovery","Hiểu hiện trạng, quy trình và phần mềm bạn đang dùng.":"Understand your current setup, processes and software.",
+"Thiết lập":"Setup","Cấu hình phòng, giá, tài khoản nhận tiền, kết nối OTA, nhập nhân sự.":"Configure rooms, rates, receiving accounts, OTA connections and staff.",
+"Đào tạo theo vai trò":"Role-based training","Lễ tân, buồng phòng, kế toán, quản lý — mỗi người một phần việc.":"Front desk, housekeeping, accounting, managers — each learns their own part.",
+"Chạy thật & đồng hành":"Go live &amp; ongoing support","Chạy song song một thời gian ngắn rồi chuyển hẳn; cải tiến liên tục.":"Run in parallel briefly, then switch over; keep improving.",
+"Câu hỏi thường gặp":"FAQ",
+"Những điều bạn sẽ hỏi.":"What you will <em>want to ask</em>.",
+"Có cần mua phần cứng không?":"Do I need to buy hardware?",
+"Không. MayOS chạy trên điện thoại, máy tính bảng và máy tính sẵn có. Chấm công bằng mã QR.":"No. MayOS runs on the phones, tablets and computers you already have. Attendance is by QR code.",
+"MayOS có thay thế Booking.com, Agoda không?":"Does MayOS replace Booking.com or Agoda?",
+"Không thay thế. MayOS đồng bộ tồn phòng với các OTA, đồng thời giúp bạn tăng dần tỷ trọng khách đặt trực tiếp.":"No. MayOS syncs inventory with the OTAs while helping you grow your share of direct bookings.",
+"Dữ liệu của tôi có bị trộn với khách sạn khác không?":"Is my data mixed with other hotels?",
+"Mỗi cơ sở là một không gian dữ liệu riêng, phân quyền theo cơ sở và theo vai trò.":"Each property is its own data space, with permissions by property and by role.",
+"Nhân viên lớn tuổi có dùng được không?":"Can older staff use it?",
+"Giao diện tiếng Việt, thao tác chính trên điện thoại, và đã được chính đội ngũ La May dùng hằng ngày.":"Vietnamese interface, key actions on the phone, and used every day by the La May team.",
+"Tôi có nhiều cơ sở, xem chung được không?":"I have several properties — can I see them together?",
+"Được. Một tài khoản quản lý nhiều cơ sở, mỗi cơ sở cấu hình riêng.":"Yes. One account manages many properties, each configured separately.",
+"Lammy có trả lời sai không?":"Can Lammy get answers wrong?",
+"Lammy trả lời dựa trên thông tin khách sạn cung cấp và chuyển cho nhân viên khi không chắc chắn. Lammy hỗ trợ, không thay thế hoàn toàn con người.":"Lammy answers from the information your hotel provides and hands over to staff when unsure. It supports your team; it does not fully replace people.",
+"Các con số trên trang có chắc chắn không?":"How reliable are the numbers on this page?",
+"Đây là ước tính minh hoạ với giả định ghi rõ ở từng mục. Chúng tôi chọn mức thận trọng làm số chính và sẵn sàng cùng bạn tính lại bằng số liệu thật.":"They are illustrative estimates with the assumptions stated for each item. We lead with the conservative figure and are happy to recalculate with your real data.",
+"Chi phí sử dụng MayOS bao nhiêu?":"How much does MayOS cost?",
+"Tuỳ quy mô và các module bạn chọn. Hãy để lại thông tin để nhận báo giá phù hợp.":"It depends on your size and the modules you choose. Leave your details for a tailored quote.",
+"Bước tiếp theo":"Next step",
+"Xem MayOS chạy với dữ liệu của bạn.":"See MayOS run with <em>your data</em>.",
+"Hẹn một buổi demo 30 phút, hoặc làm bài khảo sát ngắn để chúng tôi hiểu khách sạn của bạn trước.":"Book a 30-minute demo, or take a short survey so we understand your hotel first.",
+"Làm khảo sát 5 phút":"Take the 5-minute survey","Về trang MayOS":"Back to MayOS",
+"Các con số trên trang là ước tính minh hoạ dựa trên giả định nêu rõ, không phải cam kết kết quả. MayOS được phát triển và vận hành bởi Hộ kinh doanh Nguyễn Mạnh Hùng 6 (đăng ký ngày 24/12/2025, Hoa Lư, Ninh Bình, Việt Nam) · Liên hệ: hello@lamayhotel.com":"Figures on this page are illustrative estimates based on the stated assumptions, not a guarantee of results. MayOS is developed and operated by Nguyen Manh Hung 6 Household Business (registered 24/12/2025, Hoa Lu, Ninh Binh, Vietnam) · Contact: hello@lamayhotel.com"
+};
+const T = {
+  vi:{ title:"MayOS mang lại gì cho khách sạn của bạn — MayOS by La May",
+       desc:"MayOS hỗ trợ những phòng ban nào, tăng doanh thu ở đâu, tiết kiệm chi phí chỗ nào. Kèm máy tính ước tính lợi ích cho chính khách sạn của bạn.",
+       rooms:"phòng", props:"cơ sở", staff:"người", night:"/đêm", month:"/tháng",
+       bars:{direct:"Khách OTA về trực tiếp",off:"Khách hỏi ngoài giờ",ob:"Tránh bán trùng phòng",up:"Bán thêm dịch vụ",ooo:"Sửa phòng hỏng nhanh",leak:"Bịt thất thoát",desk:"Giờ công lễ tân",acc:"Giờ công kế toán",soft:"Gộp phần mềm"} },
+  en:{ title:"What MayOS does for your hotel — MayOS by La May",
+       desc:"Which departments MayOS supports, where it grows revenue and where it saves cost — with a benefit calculator for your own hotel.",
+       rooms:"rooms", props:"properties", staff:"people", night:"/night", month:"/month",
+       bars:{direct:"OTA guests moved to direct",off:"After-hours enquiries",ob:"Overbookings avoided",up:"Service upsell",ooo:"Faster room repairs",leak:"Leakage plugged",desk:"Front-desk hours",acc:"Accounting hours",soft:"Software consolidated"} }
+};
+const I18N_SEL = ".nav nav a,.nav .btn,.eyebrow,.hero .line>span,.lede,.btn .t,.hero-cta .btn:not(.primary),.proof div>span,.hero .fine,h2,.dept h3,.dept .before,.dept li,.dept .metric,.lever h3,.lever p,.lever summary,.lever .val span,.sum .fine,.qa h4,.qa p,.inputs h3,.rng label,.rng small,.reset,.result h3,.legend span,.total-sub .lbl,.result .fine,.story .k,.story h3,.story p,.step h4,.step p,.faq summary,.faq p,footer .legal";
+let LANG = "vi";
+function setLang(l){
+  LANG = l === "en" ? "en" : "vi";
+  document.documentElement.lang = LANG;
+  const miss = [];
+  document.querySelectorAll(I18N_SEL).forEach(el => {
+    if ([...el.children].some(c => c.tagName !== "EM" && c.tagName !== "B")) return;
+    if (el._k === undefined){ el._k = el.textContent.replace(/\s+/g," ").trim(); el._vi = el.innerHTML; }
+    if (!(el._k in EN)) miss.push(el._k);
+    el.innerHTML = LANG === "en" && EN[el._k] ? EN[el._k] : el._vi;
+  });
+  window.__miss = miss;
+  document.title = T[LANG].title;
+  document.querySelector('meta[name="description"]').content = T[LANG].desc;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
+  try { localStorage.setItem("mayos-lang", LANG); } catch(e){}
+  if (window.ROI) ROI.render(true);
+  if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+}
+
+/* ---------------- Máy tính lợi ích ----------------
+   Mỗi hạng mục có 2 mức: cons (thận trọng) và exp (kỳ vọng).
+   Giả định chi tiết: docs/partner-benefits-content.md */
+const SC = {
+  cons:{ shift:.08, off:.009, ob:1.5e6, up:.05, ooo:2, leak:.003, min:2, acc:1 },
+  exp: { shift:.12, off:.013, ob:2.5e6, up:.10, ooo:4, leak:.006, min:3, acc:1.25 }
+};
+const DEFAULTS = { rooms:30, props:1, occ:65, adr:900000, ota:60, comm:17, staff:20, soft:0 };
+const STAY = 1.3, GUESTS_PER_BOOKING = 1.6, UPSELL_TICKET = 150000, DESK_RATE = 35000, ACC_RATE = 60000, SHIFTS = 90;
+const REV_KEYS = ["direct","off","ob","up","ooo"], COST_KEYS = ["leak","desk","acc","soft"], BAR_KEYS = ["direct","off","ob","up","ooo","leak","desk","acc"];
+function estimate(i, k){
+  const s = SC[k], N = i.rooms*30*i.occ/100, B = N/STAY, G = B*GUESTS_PER_BOOKING, scale = i.rooms/30;
+  return {
+    direct: N*i.ota/100*s.shift*i.adr*i.comm/100,
+    off:    B*s.off*STAY*i.adr,
+    ob:     s.ob*scale*i.ota/60,
+    up:     B*s.up*UPSELL_TICKET,
+    ooo:    s.ooo*scale*i.adr,
+    leak:   N*i.adr*s.leak,
+    desk:   (G*s.min/60 + SHIFTS*i.props*.25)*DESK_RATE,
+    acc:    (Math.max(0, i.staff*.8-3) + 8 + i.rooms*.4)*s.acc*ACC_RATE,
+    soft:   i.soft,
+    hw:     i.props*(k === "cons" ? 3e6 : 8e6)
+  };
+}
+const sumOf = (r, keys) => keys.reduce((a,k) => a + r[k], 0);
+function fmtM(v){
+  const en = LANG === "en";
+  if (v >= 1e9){ const x = (v/1e9).toFixed(2); return en ? x+"B" : x.replace(".",",")+" tỷ"; }
+  const m = v/1e6, x = m >= 100 ? Math.round(m).toString() : m.toFixed(1);
+  return en ? x+"M" : x.replace(".",",")+" tr";
+}
+const fmtRange = (a,b) => (LANG === "en" ? "VND " : "") + fmtM(a) + " – " + fmtM(b) + (LANG === "en" ? "" : " ₫");
+const fmtShort = (a,b) => fmtM(a) + " – " + fmtM(b);
+const fmtHero = (a,b) => LANG === "en" ? Math.round(a/1e6)+"–"+Math.round(b/1e6)+"M" : Math.round(a/1e6)+"–"+Math.round(b/1e6)+" tr";
+const fmtVnd = v => LANG === "en" ? "VND " + Math.round(v).toLocaleString("en-US") : Math.round(v).toLocaleString("vi-VN") + " ₫";
+
+window.ROI = (function(){
+  const form = document.getElementById("calc"), barsEl = document.getElementById("bars");
+  const read = () => { const o = {}; for (const k in DEFAULTS) o[k] = +form.elements[k].value; return o; };
+  let shown = null;
+  function targets(){
+    const i = read(), lo = estimate(i,"cons"), hi = estimate(i,"exp"), t = {};
+    for (const k in lo){ t[k+"_lo"] = lo[k]; t[k+"_hi"] = hi[k]; }
+    t.rev_lo = sumOf(lo,REV_KEYS); t.rev_hi = sumOf(hi,REV_KEYS);
+    t.cost_lo = sumOf(lo,COST_KEYS); t.cost_hi = sumOf(hi,COST_KEYS);
+    const d = estimate(DEFAULTS,"cons"), e = estimate(DEFAULTS,"exp");
+    t.hrev_lo = sumOf(d,REV_KEYS); t.hrev_hi = sumOf(e,REV_KEYS);
+    t.hcost_lo = sumOf(d,COST_KEYS); t.hcost_hi = sumOf(e,COST_KEYS);
+    return t;
+  }
+  const out = (key, text) => document.querySelectorAll('[data-out="'+key+'"]').forEach(el => el.textContent = text);
+  function paint(v){
+    out("heroRev", fmtHero(v.hrev_lo, v.hrev_hi)); out("heroCost", fmtHero(v.hcost_lo, v.hcost_hi));
+    for (const k of [...REV_KEYS,"leak","desk","acc"]) out(k, fmtShort(v[k+"_lo"], v[k+"_hi"]));
+    out("soft", v.soft_lo > 0 ? fmtM(v.soft_lo) : "—");
+    out("hw", fmtShort(v.hw_lo, v.hw_hi)); out("hw2", fmtRange(v.hw_lo, v.hw_hi));
+    out("sumRev", fmtRange(v.rev_lo, v.rev_hi)); out("sumCost", fmtRange(v.cost_lo, v.cost_hi));
+    const tlo = v.rev_lo + v.cost_lo, thi = v.rev_hi + v.cost_hi;
+    out("total", fmtRange(tlo, thi)); out("year", fmtRange(tlo*12, thi*12));
+    const keys = v.soft_lo > 0 ? [...BAR_KEYS,"soft"] : BAR_KEYS;
+    const max = Math.max(1, ...keys.map(k => v[k+"_hi"]));
+    if (barsEl.children.length !== keys.length){
+      barsEl.innerHTML = keys.map(k => '<li data-k="'+k+'"><span></span><span></span><i></i></li>').join("");
+    }
+    [...barsEl.children].forEach(li => {
+      const k = li.dataset.k;
+      li.children[0].textContent = T[LANG].bars[k];
+      li.children[1].textContent = fmtShort(v[k+"_lo"], v[k+"_hi"]);
+      li.children[2].style.setProperty("--lo", (v[k+"_lo"]/max*100).toFixed(1)+"%");
+      li.children[2].style.setProperty("--hi", (v[k+"_hi"]/max*100).toFixed(1)+"%");
+    });
+  }
+  function labels(){
+    const i = read(), L = T[LANG];
+    const set = (k, t) => { const o = form.querySelector('[data-o="'+k+'"]'); if (o) o.textContent = t; };
+    set("rooms", i.rooms+" "+L.rooms); set("props", i.props+" "+L.props); set("occ", i.occ+"%");
+    set("adr", fmtVnd(i.adr)+L.night); set("ota", i.ota+"%"); set("comm", String(i.comm).replace(".", LANG==="en"?".":",")+"%");
+    set("staff", i.staff+" "+L.staff); set("soft", (i.soft ? fmtVnd(i.soft) : (LANG==="en"?"VND 0":"0 ₫"))+L.month);
+    form.querySelectorAll('input[type=range]').forEach(r => r.style.setProperty("--f", ((r.value-r.min)/(r.max-r.min)*100)+"%"));
+  }
+  function glBars(t){
+    // Thang log: cột cao lên khi khách sạn lớn hơn, nhưng không vượt khung hình.
+    const h = BAR_KEYS.map(k => Math.min(3.3, .3 + .8*Math.log2(1 + t[k+"_hi"]/1e6)));
+    if (hasGSAP && !REDUCED) gsap.to(state.bars, { ...Object.assign({}, h), duration:.9, ease:"power3.out", overwrite:true, onUpdate:glRender });
+    else { h.forEach((x,j) => state.bars[j] = x); glRender(); }
+  }
+  function render(instant){
+    labels();
+    const t = targets();
+    if (!shown || instant || !hasGSAP || REDUCED){ shown = { ...t }; paint(shown); }
+    else gsap.to(shown, { ...t, duration:.6, ease:"power2.out", overwrite:true, onUpdate:() => paint(shown) });
+    glBars(t);
+  }
+  form.addEventListener("input", () => render(false));
+  document.getElementById("reset").addEventListener("click", () => { for (const k in DEFAULTS) form.elements[k].value = DEFAULTS[k]; render(false); });
+  return { render, estimate, read };
+})();
+
+(function initLang(){
+  let l = new URLSearchParams(location.search).get("lang");
+  if (!l){ try { l = localStorage.getItem("mayos-lang"); } catch(e){} }
+  setLang(l || "vi");
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+})();
+
+/* ---------------- Three.js: hạt biến hình — mây → khách sạn → mạng lưới → cột lợi ích → chân trời ---------------- */
+(function initGL(){
+  if (typeof THREE === "undefined") return;
+  const canvas = document.getElementById("gl");
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias:false, alpha:true }); }
+  catch(e){ canvas.style.display = "none"; return; }
+  const small = innerWidth < 760, N = small ? 5000 : 10000;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .1, 50);
+  camera.position.z = 7;
+  const A = new Float32Array(N*3), B = new Float32Array(N*3), C = new Float32Array(N*3), D = new Float32Array(N*3), E = new Float32Array(N*3), R = new Float32Array(N), K = new Float32Array(N);
+  const rnd = Math.random, gauss = () => (rnd()+rnd()+rnd()+rnd()-2)/2;
+  const blobs = [[-1.9,-.1,0,1.0],[-.8,.35,.2,1.25],[.4,.15,-.1,1.15],[1.5,-.1,.1,.95],[.1,-.35,.3,1.3],[2.3,-.3,0,.7],[-2.6,-.35,0,.65]];
+  const W=3.6, H=2.6, Dp=1.4, floors=6, cols=9;
+  for (let i=0;i<N;i++){
+    const j=i*3; R[i]=rnd();
+    const b = blobs[i % blobs.length];
+    A[j]=b[0]+gauss()*b[3]*.95; A[j+1]=b[1]+gauss()*b[3]*.5+.12; A[j+2]=b[2]+gauss()*b[3]*.6;
+    const face=rnd(), onH=rnd()<.5; let x,y,z;
+    if (face<.45){ z=Dp/2*(rnd()<.7?1:-1); if(onH){x=(rnd()-.5)*W; y=(Math.round(rnd()*floors)/floors-.5)*H;} else {x=(Math.round(rnd()*cols)/cols-.5)*W; y=(rnd()-.5)*H;} }
+    else if (face<.75){ x=(rnd()<.5?-1:1)*W/2; if(onH){z=(rnd()-.5)*Dp; y=(Math.round(rnd()*floors)/floors-.5)*H;} else {z=(Math.round(rnd()*3)/3-.5)*Dp; y=(rnd()-.5)*H;} }
+    else if (face<.92){ const c=Math.floor(rnd()*cols), f=Math.floor(rnd()*floors);
+      if ((c*7+f*13)%5<2){ x=((c+.2+rnd()*.6)/cols-.5)*W; y=((f+.2+rnd()*.6)/floors-.5)*H; z=Dp/2-.02; } else { x=(rnd()-.5)*W; y=H/2; z=(rnd()-.5)*Dp; } }
+    else { x=(rnd()-.5)*W; y=H/2; z=(rnd()-.5)*Dp; }
+    B[j]=x; B[j+1]=y; B[j+2]=z;
+    if (i % 6 === 0){ const t=rnd()*Math.PI*2, r=2.55+(i%12===0?.35:0); C[j]=Math.cos(t)*r; C[j+1]=Math.sin(t)*r*.28; C[j+2]=Math.sin(t)*r; }
+    else { const k=i+.5, phi=Math.acos(1-2*k/N), th=Math.PI*(1+Math.sqrt(5))*k, r=1.9; C[j]=Math.cos(th)*Math.sin(phi)*r; C[j+1]=Math.cos(phi)*r; C[j+2]=Math.sin(th)*Math.sin(phi)*r; }
+    // E — 8 cột lợi ích; chiều cao lấy từ máy tính (uniform uBars)
+    const col = i % 8; K[i] = col;
+    E[j] = (col-3.5)*.56 + (rnd()-.5)*.34; E[j+1] = rnd(); E[j+2] = (rnd()-.5)*.36;
+    if (rnd()<.35){ const s = rnd()<.5 ? -.18 : .18; if (rnd()<.5) E[j]=(col-3.5)*.56+s; else E[j+2]=s; } // cạnh cột sáng hơn
+    D[j]=(rnd()-.5)*16; D[j+1]=-1.7; D[j+2]=(rnd()-.5)*9-1;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(A,3));
+  geo.setAttribute("aB", new THREE.BufferAttribute(B,3));
+  geo.setAttribute("aC", new THREE.BufferAttribute(C,3));
+  geo.setAttribute("aE", new THREE.BufferAttribute(E,3));
+  geo.setAttribute("aD", new THREE.BufferAttribute(D,3));
+  geo.setAttribute("aR", new THREE.BufferAttribute(R,1));
+  geo.setAttribute("aK", new THREE.BufferAttribute(K,1));
+  const mat = new THREE.ShaderMaterial({
+    transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    uniforms:{ uP:{value:0}, uT:{value:0}, uPx:{value:renderer.getPixelRatio()}, uSize:{value: small?1.5:1.15}, uBars:{value:state.bars.slice()} },
+    vertexShader:`
+      attribute vec3 aB; attribute vec3 aC; attribute vec3 aE; attribute vec3 aD; attribute float aR; attribute float aK;
+      uniform float uP, uT, uPx, uSize; uniform float uBars[8]; varying float vR; varying float vF; varying float vTop;
+      float ph(float k, float d){ return smoothstep(0.,1., clamp((uP-k-d)/(1.-.35),0.,1.)); }
+      void main(){
+        float d = aR*.35;
+        float t1 = ph(0.,d), t2 = ph(1.,d), t3 = ph(2.,d), t4 = ph(3.,d);
+        float h = uBars[int(aK+.5)];
+        vec3 e = vec3(aE.x, -1.45 + aE.y*h, aE.z);
+        vec3 w = aD; w.y += sin(aD.x*.9+uT*.7)*.22 + cos(aD.z*1.1+uT*.5)*.18;
+        vec3 p = mix(position, aB, t1); p = mix(p, aC, t2); p = mix(p, e, t3); p = mix(p, w, t4);
+        float drift = 1.-t1 + t4*.3;
+        p.x += sin(uT*.35+aR*40.)*.09*drift; p.y += cos(uT*.3+aR*23.)*.06*drift;
+        float burst = sin(3.14159*fract(uP))*(1.-step(3.999,uP));
+        p += normalize(p+.001)*burst*aR*.6;
+        vec4 mv = modelViewMatrix*vec4(p,1.);
+        gl_Position = projectionMatrix*mv;
+        gl_PointSize = uSize*uPx*(1.+aR*2.2)*(7./-mv.z);
+        vR = aR; vF = smoothstep(14.,4.,-mv.z); vTop = t3*(1.-t4)*smoothstep(.82,1.,aE.y);
+      }`,
+    fragmentShader:`
+      varying float vR; varying float vF; varying float vTop;
+      void main(){
+        float d = length(gl_PointCoord-.5); if(d>.5) discard;
+        float a = smoothstep(.5,.0,d);
+        vec3 cream = vec3(.953,.918,.851), amber = vec3(.941,.643,.357), mist = vec3(.55,.66,.80);
+        vec3 c = mix(cream, amber, step(.72,vR)); c = mix(c, mist, step(vR,.22));
+        c = mix(c, amber, vTop);
+        gl_FragColor = vec4(c, a*(.55+vTop*.4)*vF);
+      }`
+  });
+  const pts = new THREE.Points(geo, mat); pts.frustumCulled = false;
+  const group = new THREE.Group(); group.add(pts); scene.add(group);
+  function resize(){
+    const w=innerWidth, h=innerHeight; renderer.setSize(w,h,false);
+    camera.aspect=w/h; camera.position.z = w<760 ? 9.5 : 7; camera.updateProjectionMatrix(); glRender();
+  }
+  addEventListener("resize", resize);
+  addEventListener("pointermove", e => { state.mx = e.clientX/innerWidth-.5; state.my = e.clientY/innerHeight-.5; }, {passive:true});
+  const clock = new THREE.Clock(); let rx=0, ry=0;
+  const offs = [[1.7,.5],[2.0,0],[0,0],[1.5,.15],[0,0]]; // vị trí nhóm theo pha (desktop)
+  function draw(){
+    const t = clock.getElapsedTime(), p = state.p;
+    mat.uniforms.uT.value = t; mat.uniforms.uP.value = p;
+    for (let j=0;j<8;j++) mat.uniforms.uBars.value[j] = state.bars[j];
+    const k = Math.min(Math.floor(p), 3), f = p-k, wide = innerWidth>=940 ? 1 : 0;
+    const a = offs[k], b = offs[k+1];
+    group.position.x = (a[0]+(b[0]-a[0])*f)*wide;
+    group.position.y = (a[1]+(b[1]-a[1])*f)*wide + (wide?0:1.2*Math.max(0,1-p)) + (wide?0:.9*Math.max(0,1-Math.abs(p-3)));
+    const spinOn = p>=.5 && p<2.6;
+    ry += ((state.mx*.5 + (spinOn ? -.45 : (p>2.6&&p<3.6 ? -.35 : 0))) - ry)*.04; rx += (state.my*.25 - rx)*.04;
+    group.rotation.y = ry + (spinOn ? t*.12 : 0)*Math.min(1,Math.max(0,(p-.5)*2))*(1-Math.min(1,Math.max(0,p-2)));
+    group.rotation.x = rx + (p>=.5&&p<2 ? .12 : (p>2.6&&p<3.6 ? .18 : 0))*Math.min(1,p);
+    renderer.render(scene,camera);
+  }
+  glRender = draw;
+  resize();
+  if (!REDUCED){ (function loop(){ draw(); requestAnimationFrame(loop); })(); }
+  else {
+    // Không chuyển động: chọn pha theo vị trí cuộn, vẽ lại khi cần.
+    const phase = () => { const ids=["departments","control","roi","cta"]; let p=0; ids.forEach((id,n) => { const el=document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight*.5) p=n+1; }); if (p!==state.p){ state.p=p; draw(); } };
+    addEventListener("scroll", phase, {passive:true}); phase(); draw();
+  }
+})();
+
+/* ---------------- GSAP ---------------- */
+(function initMotion(){
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 24), {passive:true});
+  if (!hasGSAP || REDUCED) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const tl = gsap.timeline({ defaults:{ ease:"power4.out" } });
+  tl.from(".nav", { y:-30, opacity:0, duration:.8 })
+    .from(".hero .line>span", { yPercent:110, duration:1.25, stagger:.11 }, .1)
+    .from("[data-hero]", { y:28, opacity:0, duration:.9, stagger:.07 }, .55);
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const end = +el.dataset.count, o = { v:0 };
+    tl.to(o, { v:end, duration:1.6, ease:"power2.out", onUpdate:() => el.textContent = Math.round(o.v) }, .9);
+  });
+  // Hạt biến hình theo cuộn trang
+  [["#departments",1],["#control",2],["#roi",3],["#cta",4]].forEach(([sel,k]) => {
+    gsap.fromTo(state, { p:k-1 }, { p:k, ease:"none", immediateRender:false,
+      scrollTrigger:{ trigger:sel, start:"top 85%", end:"top 25%", scrub:1.2 } });
+  });
+  gsap.to("#gl", { opacity:.3, ease:"none", scrollTrigger:{ trigger:"#departments", start:"top 60%", end:"top 10%", scrub:true } });
+  gsap.fromTo("#gl", { opacity:.3 }, { opacity:.9, ease:"none", immediateRender:false, scrollTrigger:{ trigger:"#roi", start:"top 90%", end:"top 30%", scrub:true } });
+  gsap.fromTo("#gl", { opacity:.9 }, { opacity:.35, ease:"none", immediateRender:false, scrollTrigger:{ trigger:"#proof", start:"top 90%", end:"top 40%", scrub:true } });
+  gsap.fromTo("#gl", { opacity:.35 }, { opacity:.7, ease:"none", immediateRender:false, scrollTrigger:{ trigger:"#cta", start:"top 90%", end:"top 40%", scrub:true } });
+
+  gsap.utils.toArray("[data-reveal]").forEach(el => {
+    gsap.from(el, { y:44, opacity:0, duration:1, ease:"power3.out", scrollTrigger:{ trigger:el, start:"top 90%" } });
+  });
+  ScrollTrigger.batch("[data-card]", { start:"top 90%", once:true,
+    onEnter: els => gsap.from(els, { y:70, opacity:0, rotateX:-10, transformPerspective:900, duration:1, ease:"power3.out", stagger:.08 }) });
+  ScrollTrigger.batch("[data-qa]", { start:"top 92%", once:true,
+    onEnter: els => gsap.from(els, { opacity:0, y:24, duration:.7, ease:"power2.out", stagger:.05 }) });
+  // Số trong từng hạng mục "bật" lên khi cuộn tới
+  gsap.utils.toArray(".lever .val b").forEach(el => gsap.from(el, { scale:.7, opacity:0, transformOrigin:"right center", duration:.9, ease:"back.out(1.6)", scrollTrigger:{ trigger:el, start:"top 88%" } }));
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches){
+    document.querySelectorAll(".magnetic").forEach(b => {
+      const xTo = gsap.quickTo(b,"x",{duration:.4,ease:"power3"}), yTo = gsap.quickTo(b,"y",{duration:.4,ease:"power3"});
+      b.addEventListener("pointermove", e => { const r=b.getBoundingClientRect(); xTo((e.clientX-r.left-r.width/2)*.28); yTo((e.clientY-r.top-r.height/2)*.4); });
+      b.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
+    });
+    document.querySelectorAll("[data-card]").forEach(c => {
+      c.addEventListener("pointermove", e => { const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+        c.style.setProperty("--mx", x*100+"%"); c.style.setProperty("--my", y*100+"%");
+        gsap.to(c, { rotateY:(x-.5)*6, rotateX:(.5-y)*6, transformPerspective:900, duration:.5, ease:"power2.out" }); });
+      c.addEventListener("pointerleave", () => gsap.to(c, { rotateX:0, rotateY:0, duration:.7, ease:"power3.out" }));
+    });
+  }
+  addEventListener("load", () => ScrollTrigger.refresh());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

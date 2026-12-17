@@ -153,6 +153,8 @@ Không quy ra tiền, trình bày dạng "câu hỏi chủ khách sạn hay hỏ
 
 ## 6. Bảng ROI ước tính — khách sạn mẫu 30 phòng
 
+> Cập nhật 17/12: trang `mayos/loi-ich/` dùng **máy tính** thay cho bảng tĩnh. Công thức và hai mức (thận trọng / kỳ vọng) nằm trong `SC`, `estimate()` của trang; với khách sạn mẫu (30 phòng, 65%, 900k, 60% OTA, hoa hồng 17%, 20 nhân viên) máy tính ra **20,9 – 33,8 triệu ₫/tháng** (≈ 251 – 406 triệu ₫/năm). Đổi giả định thì sửa ở đó, bảng dưới chỉ để tham khảo lập luận ban đầu.
+
 | Hạng mục | Mức thấp/tháng | Mức cao/tháng | Cơ sở tính |
 |---|---:|---:|---|
 | **Tăng / giữ doanh thu** | | | |
